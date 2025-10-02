@@ -1,0 +1,11 @@
+from rest_framework.routers import DefaultRouter
+from django.urls import path, include
+from .views import TaskViewSet, TagViewSet
+
+router = DefaultRouter()
+router.register('tasks', TaskViewSet, basename='task')
+router.register('tags', TagViewSet, basename='tag')
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
